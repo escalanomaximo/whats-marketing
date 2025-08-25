@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Revolução em Vendas Digitais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Deep Violet, Bright Orange & White/Light Gray -->
+    <!-- Application Structure Plan: A single-page sales funnel. It starts with a problem statement to hook the client, presents a side-by-side comparison of current vs. proposed results using a central chart to break objections, introduces the full solution (tool + strategy + operationalization) via a tabbed interface, and culminates in a clear, anchored pricing section to drive urgency and value perception. This structure guides the user from problem recognition to solution acceptance, facilitating a quick decision. -->
+    <!-- Visualization & Content Choices: 1. Problem Section: Goal=Highlight Pain. Method=Textual cards with key stats. Interaction=Static. Justification=Quickly establishes the problem to be solved. 2. Solution Section: Goal=Organize/Inform. Method=JS-powered tabs. Interaction=Clicking tabs displays different solution pillars. Justification=Breaks down a complex offer into digestible parts. 3. Impact/Numbers Section: Goal=Compare & Convince. Method=Chart.js Grouped Bar Chart. Interaction=Static visual comparison. Justification=Directly addresses the main objection (high cost/low return of paid traffic) with a powerful, data-driven visual of the proposed solution's superiority. Library=Chart.js (Canvas). 4. Pricing Section: Goal=Convert. Method=Anchored value display with countdown. Interaction=Creates urgency for in-meeting closing. Justification=Implements the user's specific pricing strategy to maximize conversions. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F4;
+            color: #1c1917;
+        }
+        .tab-active {
+            border-color: #f97316;
+            color: #f97316;
+            font-weight: 600;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 500px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+
+        <header class="text-center mb-16 sm:mb-24">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-violet-800 leading-tight">
+                Pare de Queimar Dinheiro com Leads Que Não Respondem.
+            </h1>
+            <p class="mt-4 max-w-3xl mx-auto text-lg sm:text-xl text-violet-600">
+                Apresento a você uma nova forma de gerar resultados reais e escaláveis para o seu negócio.
+            </p>
+            <a href="#proposta" class="mt-8 inline-block bg-orange-500 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-orange-600 transition-colors duration-300 shadow-lg">
+                Conheça a Proposta
+            </a>
+        </header>
+
+        <section id="problema" class="mb-16 sm:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-violet-800">O Mito do Tráfego Pago e o Custo Real</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-violet-600">Se você já investe em tráfego pago, provavelmente se depara com este cenário:</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-center md:text-left">
+                    <div>
+                        <h3 class="text-2xl font-bold text-violet-800">O Cenário Atual: Tráfego Pago</h3>
+                        <ul class="mt-4 space-y-3 text-lg text-violet-600">
+                            <li>💰 Investimento Mensal: **R$ 2.000**</li>
+                            <li>💸 Custo Médio por Lead: **R$ 20**</li>
+                            <li>📉 Resultado: **100 leads**</li>
+                        </ul>
+                        <p class="mt-6 text-lg font-semibold text-red-500">O maior problema? A grande maioria desses leads simplesmente não responde ou não está qualificada, tornando o investimento ineficaz.</p>
+                    </div>
+                    <div class="text-5xl md:text-6xl text-center text-orange-500">
+                        &#x1F4B8;
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucao" class="mb-16 sm:mb-24 bg-white rounded-2xl shadow-lg p-6 sm:p-10 border border-stone-200">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-violet-800">A Nossa Solução: Ferramenta + Estratégia</h2>
+                <p class="mt-3 max-w-3xl mx-auto text-lg text-violet-600">Não oferecemos apenas um software. Oferecemos um serviço completo que resolve o problema da prospecção do início ao fim.</p>
+            </div>
+            <div class="flex justify-center border-b border-stone-200 mb-8">
+                <nav class="flex flex-wrap justify-center -mb-px space-x-2 sm:space-x-6" id="tabs-nav">
+                    <button data-tab="ferramenta" class="tab-btn tab-active text-base sm:text-lg py-3 px-2 sm:px-4 border-b-2 transition-colors duration-200">🛠️ A Ferramenta</button>
+                    <button data-tab="estrategia" class="tab-btn text-violet-500 text-base sm:text-lg py-3 px-2 sm:px-4 border-b-2 border-transparent transition-colors duration-200">♟️ A Estratégia</button>
+                    <button data-tab="operacao" class="tab-btn text-violet-500 text-base sm:text-lg py-3 px-2 sm:px-4 border-b-2 border-transparent transition-colors duration-200">⚙️ A Operação</button>
+                </nav>
+            </div>
+            <div id="tabs-content" class="min-h-[200px]">
+                <div id="content-ferramenta" class="tab-content">
+                    <div class="text-center p-4">
+                        <h3 class="text-2xl font-bold text-violet-800 mb-3">Software de Automação de Ponta</h3>
+                        <p class="text-lg text-violet-600 max-w-2xl mx-auto">Uma plataforma completa para prospecção, envio em massa, extrator de contatos do Google Maps e chatbot inteligente com IA integrada, para que você atenda 24/7.</p>
+                    </div>
+                </div>
+                <div id="content-estrategia" class="tab-content hidden">
+                    <div class="text-center p-4">
+                        <h3 class="text-2xl font-bold text-violet-800 mb-3">Um Plano de Ação Personalizado</h3>
+                        <p class="text-lg text-violet-600 max-w-2xl mx-auto">Desenvolvemos uma estratégia de prospecção e comunicação focada no seu nicho, garantindo que a sua mensagem chegue às pessoas certas da forma mais persuasiva possível.</p>
+                    </div>
+                </div>
+                <div id="content-operacao" class="tab-content hidden">
+                    <div class="text-center p-4">
+                        <h3 class="text-2xl font-bold text-violet-800 mb-3">Execução e Otimização Constante</h3>
+                        <p class="text-lg text-violet-600 max-w-2xl mx-auto">Nossa equipe irá operacionalizar a ferramenta e aplicar a estratégia de forma contínua, garantindo que você foque apenas em fechar as vendas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proposta" class="mb-16 sm:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-violet-800">O Verdadeiro Poder dos Números</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-violet-600">Veja a diferença que um método comprovado faz nos seus resultados.</p>
+            </div>
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-stone-200">
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+                <div class="mt-8 text-center text-lg text-violet-600">
+                    <p>Enquanto o tráfego pago oferece apenas **100 leads** por R$ 2.000, nossa estratégia gera até **15.000 leads** no mesmo período, com um custo por lead de apenas **13 centavos**.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="valor" class="text-center mb-16 sm:mb-24">
+            <h2 class="text-3xl sm:text-4xl font-bold text-violet-800 mb-6">Oportunidade Exclusiva: Sua Proposta de Valor</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-orange-500 max-w-4xl mx-auto">
+                <div class="flex flex-col space-y-8 items-center">
+                    <div class="w-full">
+                        <h3 class="text-lg font-semibold text-violet-500 mb-2">Valor de Mercado</h3>
+                        <p class="text-3xl sm:text-4xl font-bold text-violet-800">R$ 3.500<span class="text-xl font-normal">/mês</span></p>
+                    </div>
+                    <div class="w-full border-t border-stone-200 pt-6">
+                        <h3 class="text-lg font-semibold text-violet-500 mb-2">Valor Promocional</h3>
+                        <p class="text-2xl sm:text-3xl font-bold text-orange-500 mb-2">R$ 2.500<span class="text-lg font-normal">/mês</span></p>
+                        <p class="text-sm text-violet-500">Somente para 9 novos clientes</p>
+                    </div>
+                    <div class="w-full border-t border-stone-200 pt-6">
+                        <h3 class="text-lg font-semibold text-violet-500 mb-2">Fechamento Agora</h3>
+                        <p class="text-3xl sm:text-4xl font-bold text-orange-500">R$ 2.000<span class="text-xl font-normal">/mês</span></p>
+                        <p class="text-sm text-red-500 font-bold">Válido somente para fechamento durante esta reunião.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contato" class="text-center bg-violet-900 text-white py-16 rounded-2xl">
+            <h2 class="text-3xl sm:text-4xl font-bold">Pronto para Mudar o Jogo?</h2>
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-violet-200">
+                A hora de escalar o seu negócio é agora. Vamos começar a gerar resultados reais juntos.
+            </p>
+            <a href="#" class="mt-8 inline-block bg-orange-500 text-white font-bold py-4 px-10 rounded-lg text-xl hover:bg-orange-600 transition-colors duration-300 shadow-lg">
+                Começar Hoje
+            </a>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.dataset.tab;
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('tab-active');
+                        btn.classList.add('text-violet-500');
+                    });
+                    button.classList.add('tab-active');
+                    button.classList.remove('text-violet-500');
+                    tabContents.forEach(content => {
+                        if (content.id === `content-${tabId}`) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            const chartData = {
+                labels: ['Leads Mensais', 'Custo por Lead'],
+                datasets: [{
+                    label: 'Tráfego Pago',
+                    data: [100, 20],
+                    backgroundColor: 'rgba(129, 140, 248, 0.8)',
+                    borderColor: 'rgb(129, 140, 248)',
+                    borderWidth: 1
+                }, {
+                    label: 'Nossa Estratégia',
+                    data: [15000, 0.13],
+                    backgroundColor: 'rgba(249, 115, 22, 0.8)',
+                    borderColor: 'rgb(249, 115, 22)',
+                    borderWidth: 1
+                }]
+            };
+
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            const impactChart = new Chart(ctx, {
+                type: 'bar',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Comparativo: Tráfego Pago x Nossa Estratégia',
+                            font: { size: 18, family: 'Inter' },
+                            color: '#1c1917',
+                            padding: { bottom: 20 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1c1917',
+                            titleFont: { family: 'Inter', weight: 'bold' },
+                            bodyFont: { family: 'Inter' },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        const value = context.parsed.y;
+                                        if (context.label === 'Custo por Lead') {
+                                            label += `R$ ${value.toFixed(2).replace('.', ',')}`;
+                                        } else {
+                                            label += `${value.toLocaleString('pt-BR')} leads`;
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        legend: {
+                            labels: {
+                                font: {
+                                    family: 'Inter'
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#E7E5E4' },
+                            ticks: { 
+                                color: '#57534E',
+                                callback: function(value) {
+                                    if (this.getLabelForValue(value) === 'Custo por Lead') {
+                                        return `R$ ${value.toFixed(2)}`;
+                                    } else {
+                                        return value;
+                                    }
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#57534E' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
